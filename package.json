@@ -1,0 +1,50 @@
+{
+  "name": "lysergic-saas-platform",
+  "description": "Production SaaS platform operated by Lysergic Enterprise & Services, providing AI-powered automation and software tools.",
+  "private": true,
+  "cloudflare": {
+    "label": "Lysergic SaaS Platform",
+    "products": [
+      "Workers"
+    ],
+    "categories": [],
+    "icon_urls": [
+      "https://imagedelivery.net/wSMYJvS3Xw-n339CbDyDIA/5ca0ca32-e897-4699-d4c1-6b680512f000/public"
+    ],
+    "preview_image_url": "https://imagedelivery.net/wSMYJvS3Xw-n339CbDyDIA/e42eec61-db86-49c8-7b29-c3ed4783e400/public",
+    "dash": true
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "build:cf": "npx @opennextjs/cloudflare build",
+    "start": "next start -H 0.0.0.0 -p 3000",
+    "lint": "next lint",
+    "preview": "npm run build && npm run build:cf && wrangler dev",
+    "deploy": "npm run build && npm run build:cf && wrangler deploy",
+    "types": "wrangler types --env-interface CloudflareEnv env.d.ts"
+  },
+  "dependencies": {
+    "@clerk/nextjs": "^6.36.5",
+    "clsx": "^2.1.1",
+    "framer-motion": "^12.23.26",
+    "lucide-react": "^0.562.0",
+    "next": "^14.2.25",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "resend": "^6.6.0",
+    "tailwind-merge": "^3.4.0"
+  },
+  "devDependencies": {
+    "@opennextjs/cloudflare": "0.6.6",
+    "@types/node": "22.14.0",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "eslint": "8.56.0",
+    "eslint-config-next": "14.2.5",
+    "postcss": "8.5.3",
+    "tailwindcss": "3.4.17",
+    "typescript": "5.8.2",
+    "wrangler": "4.7.0"
+  }
+}
